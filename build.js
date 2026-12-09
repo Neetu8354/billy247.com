@@ -331,7 +331,7 @@ const NAV_LINKS = [
 ];
 html = html.replace(
   /(<div class="entry-content[^>]*>)/,
-  `$1<nav class="pgnav" aria-label="Main">${NAV_LINKS.map(([s, t]) => `<a href="${s.startsWith("#") ? "https://billy247.com/" + s : "https://billy247.com/" + s + "/"}">${t}</a>`).join("")}</nav>`
+  `$1<nav class="pgnav" aria-label="Main">${NAV_LINKS.map(([s, t]) => `<a href="${s.startsWith("#") ? "https://www.billy247.com/" + s : "https://www.billy247.com/" + s + "/"}">${t}</a>`).join("")}</nav>`
 );
 html = html.replace(
   /(<ul id="menu-1-85c6271"[^>]*>[\s\S]*?)<\/ul>/,
@@ -339,7 +339,7 @@ html = html.replace(
     [["about-us", "About Us"], ["terms-and-conditions", "Terms & Conditions"],
      ["responsible-gaming", "Responsible Gaming"], ["kyc-aml-policy", "KYC/AML Policy"],
      ["exchanges", "Exchanges"]]
-      .map(([s, t]) => `<li class="menu-item menu-item-type-post_type menu-item-object-page parent hfe-creative-menu"><a href="https://billy247.com/${s}/" class="hfe-menu-item">${t}</a></li>`)
+      .map(([s, t]) => `<li class="menu-item menu-item-type-post_type menu-item-object-page parent hfe-creative-menu"><a href="https://www.billy247.com/${s}/" class="hfe-menu-item">${t}</a></li>`)
       .join("") + "</ul>"
 );
 
@@ -348,6 +348,9 @@ html = html.replace(
 // wa.me/447723147794, so link wa.me directly.
 const WA_URL = "https://wa.me/447723147794?text=Hello%0AI%20want%20to%20play%20on%20www.Billy247.com";
 html = html.split("https://walink.me/billy247").join(WA_URL);
+
+// Canonical host is www.billy247.com - normalise every same-site absolute URL
+html = html.split("https://billy247.com/").join("https://www.billy247.com/");
 
 // 1. Strip every target/rel attr first - we re-add precisely per link class.
 html = html.replace(/(<a\b[^>]*?)\s+(?:target|rel)=["'][^"']*["']/gi, "$1");
@@ -382,8 +385,10 @@ function classifyLink(url) {
   if (/^https:\/\/wa\.me\//.test(url)) return url;
   if (/^https:\/\/walink\.me\//.test(url)) return WA_URL;
   if (/^https:\/\/(?:www\.)?(?:facebook\.com|instagram\.com)\//.test(url)) return url;
-  if (url === "https://billy247.com/#content") return "#content";
-  if (/^https:\/\/billy247\.com\//.test(url)) return url;
+  if (/^https:\/\/(?:www\.)?billy247\.com\/#content/.test(url)) return "#content";
+  // same-site links canonicalise to the www host
+  if (/^https:\/\/(?:www\.)?billy247\.com\//.test(url))
+    return url.replace(/^https:\/\/billy247\.com\//, "https://www.billy247.com/");
   const m = url.match(/^https?:\/\/([^/"]+)/i);
   if (m && EXCH_SLUG[m[1].toLowerCase()]) return `/exchanges/${EXCH_SLUG[m[1].toLowerCase()]}/`;
   if (url.startsWith("#")) return url;
@@ -884,8 +889,8 @@ const overrides = `
 <meta property="og:type" content="website">
 <meta property="og:title" content="Billy247 | Cricket Betting ID & Online Casino ID in India">
 <meta property="og:description" content="Get your Billy247 cricket & casino ID on WhatsApp. Live casino, cricket markets, UPI deposits and fast withdrawals. 24/7 support. 18+ only.">
-<meta property="og:url" content="https://billy247.com/">
-<meta property="og:image" content="https://billy247.com/assets/og-billy247-1200x630.jpg">
+<meta property="og:url" content="https://www.billy247.com/">
+<meta property="og:image" content="https://www.billy247.com/assets/og-billy247-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Billy247 cricket and casino ID provider">
@@ -894,10 +899,10 @@ const overrides = `
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Billy247 | Cricket Betting ID & Online Casino ID in India">
 <meta name="twitter:description" content="Get your Billy247 cricket & casino ID on WhatsApp. Live casino, cricket markets, UPI deposits and fast withdrawals. 24/7 support. 18+ only.">
-<meta name="twitter:image" content="https://billy247.com/assets/og-billy247-1200x630.jpg">
-<link rel="alternate" hreflang="en-IN" href="https://billy247.com/">
-<link rel="alternate" hreflang="x-default" href="https://billy247.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://billy247.com/#org","name":"Billy247","url":"https://billy247.com/","logo":"https://billy247.com/assets/billy247-logo.webp","sameAs":["https://www.facebook.com/people/billy247wallet/100089475896293/","https://www.instagram.com/billy247.wallet/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+91-77700-00056","email":"info@billy247.com","availableLanguage":["en"]}},{"@type":"WebSite","@id":"https://billy247.com/#website","url":"https://billy247.com/","name":"Billy247","publisher":{"@id":"https://billy247.com/#org"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://billy247.com/#webpage","url":"https://billy247.com/","name":"Billy247 | Cricket Betting ID & Online Casino ID in India","isPartOf":{"@id":"https://billy247.com/#website"},"about":{"@id":"https://billy247.com/#org"},"inLanguage":"en-IN"}]}</script>
+<meta name="twitter:image" content="https://www.billy247.com/assets/og-billy247-1200x630.jpg">
+<link rel="alternate" hreflang="en-IN" href="https://www.billy247.com/">
+<link rel="alternate" hreflang="x-default" href="https://www.billy247.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.billy247.com/#org","name":"Billy247","url":"https://www.billy247.com/","logo":"https://www.billy247.com/assets/billy247-logo.webp","sameAs":["https://www.facebook.com/people/billy247wallet/100089475896293/","https://www.instagram.com/billy247.wallet/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+91-77700-00056","email":"info@billy247.com","availableLanguage":["en"]}},{"@type":"WebSite","@id":"https://www.billy247.com/#website","url":"https://www.billy247.com/","name":"Billy247","publisher":{"@id":"https://www.billy247.com/#org"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://www.billy247.com/#webpage","url":"https://www.billy247.com/","name":"Billy247 | Cricket Betting ID & Online Casino ID in India","isPartOf":{"@id":"https://www.billy247.com/#website"},"about":{"@id":"https://www.billy247.com/#org"},"inLanguage":"en-IN"}]}</script>
 <style id="static-overrides">
 /* Ensure everything is visible with zero JS */
 .elementor-invisible,[data-elementor-invisible]{visibility:visible!important;opacity:1!important;transform:none!important;animation:none!important}
@@ -972,13 +977,13 @@ function faqJsonLd(doc) {
     : "";
 }
 function breadcrumbJsonLd(slug, title) {
-  const items = [{ "@type": "ListItem", position: 1, name: "Home", item: "https://billy247.com/" }];
+  const items = [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.billy247.com/" }];
   if (slug.includes("/")) {
     const top = slug.split("/")[0];
-    items.push({ "@type": "ListItem", position: 2, name: top === "exchanges" ? "Exchanges" : top, item: `https://billy247.com/${top}/` });
-    items.push({ "@type": "ListItem", position: 3, name: title, item: `https://billy247.com/${slug}/` });
+    items.push({ "@type": "ListItem", position: 2, name: top === "exchanges" ? "Exchanges" : top, item: `https://www.billy247.com/${top}/` });
+    items.push({ "@type": "ListItem", position: 3, name: title, item: `https://www.billy247.com/${slug}/` });
   } else {
-    items.push({ "@type": "ListItem", position: 2, name: title, item: `https://billy247.com/${slug}/` });
+    items.push({ "@type": "ListItem", position: 2, name: title, item: `https://www.billy247.com/${slug}/` });
   }
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items })}</script>`;
 }
@@ -1120,10 +1125,10 @@ function writeInnerPage(c, p, extraNote = "") {
                .replace(/elementor-page-\d+/, `elementor-page-${idMatch[1]}`);
   }
   page = page.replace(/<title>[^<]*<\/title>/, `<title>${p.title}</title>`);
-  page = page.replace(/(<link rel="canonical" href=")https:\/\/billy247\.com\//,
-    `$1https://billy247.com/${p.slug}/`);
-  page = page.replace(/(<meta property="og:url" content=")https:\/\/billy247\.com\//,
-    `$1https://billy247.com/${p.slug}/`);
+  page = page.replace(/(<link rel="canonical" href=")https:\/\/www\.billy247\.com\//,
+    `$1https://www.billy247.com/${p.slug}/`);
+  page = page.replace(/(<meta property="og:url" content=")https:\/\/www\.billy247\.com\//,
+    `$1https://www.billy247.com/${p.slug}/`);
   page = page.split("Get your Billy247 ID on WhatsApp. Cricket, live casino, instant deposits and fast withdrawals. 24/7 support. 18+ only.").join(p.desc);
   for (const css of (p.css || [])) {
     page = page.replace(`<link rel="stylesheet" href="/assets/${CSS_BUNDLE}">`,
@@ -1132,7 +1137,7 @@ function writeInnerPage(c, p, extraNote = "") {
   // Visible breadcrumb inside the swapped content
   if (!/<nav class="crumbs"/.test(c)) {
     page = page.replace(/(<div data-elementor-type="wp-page"[^>]*>)/,
-      `$1<nav class="crumbs" aria-label="Breadcrumb"><a href="https://billy247.com/">Home</a> / <span>${p.crumb || p.title}</span></nav>`);
+      `$1<nav class="crumbs" aria-label="Breadcrumb"><a href="https://www.billy247.com/">Home</a> / <span>${p.crumb || p.title}</span></nav>`);
   }
   // Inner pages inherit the homepage's FAQPage schema via `html` - strip it;
   // each page gets only its own FAQ schema (or none)
@@ -1162,7 +1167,7 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   SITEMAP_URLS.map(([slug, pri]) =>
-    `  <url>\n    <loc>https://billy247.com/${slug ? slug + "/" : ""}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${pri}</priority>\n  </url>`
+    `  <url>\n    <loc>https://www.billy247.com/${slug ? slug + "/" : ""}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${pri}</priority>\n  </url>`
   ).join("\n") + "\n</urlset>\n");
 console.log(`sitemap.xml: ${SITEMAP_URLS.length} urls`);
 
